@@ -365,12 +365,12 @@ table_body() {
 
 n=$(table_body | grep -c . || true)
 assert "table-row-count" [ "$n" = 4 ]
-if table_body | grep -q '^heft|'; then
+if grep -q '^heft|' < <(table_body); then
   assert "table-omits-heft" false
 else
   assert "table-omits-heft" true
 fi
-if table_body | grep -q '^engined|'; then
+if grep -q '^engined|' < <(table_body); then
   assert "table-omits-engined" false
 else
   assert "table-omits-engined" true
