@@ -5,7 +5,7 @@ verify_sums() {
   local sums=$1 asc=$2 keyring=$3 fpr=$4 home=$5 status
   install -d -m 700 "$home"
   status=$home/status
-  GNUPGHOME=$home gpg --batch --quiet --import "$keyring" 2>/dev/null || return 1
-  GNUPGHOME=$home gpg --batch --status-fd 1 --verify "$asc" "$sums" >"$status" 2>/dev/null || true
+  GNUPGHOME=$home gpg --batch --no-autostart --quiet --import "$keyring" 2>/dev/null || return 1
+  GNUPGHOME=$home gpg --batch --no-autostart --status-fd 1 --verify "$asc" "$sums" >"$status" 2>/dev/null || true
   grep -q "^\[GNUPG:\] VALIDSIG $fpr " "$status" && ! grep -qE '^\[GNUPG:\] (REVKEYSIG|EXPKEYSIG) ' "$status"
 }
