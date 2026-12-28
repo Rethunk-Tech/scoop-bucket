@@ -2,8 +2,10 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["AGENTS.md"]
     branches: [main]
   pull_request:
+    paths-ignore: ["AGENTS.md"]
 
 permissions:
   contents: read
